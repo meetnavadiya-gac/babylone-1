@@ -1,0 +1,296 @@
+{
+ "macro/cboe_vix_history.csv": {
+  "bytes": 475369,
+  "retrieved_utc": "2026-11-29T01:41:24+00:00",
+  "sha256": "10a4decca1103ab5028c2d0b66af6b20216db9e274610c871438712c086070d7",
+  "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+ },
+ "macro/eia_brent_spot.xls": {
+  "bytes": 453632,
+  "retrieved_utc": "2026-11-29T01:41:22+00:00",
+  "sha256": "82ef9d6f48fbcce031f168a61c235e9b6cf5ce57c07a8f7bd201a30d7d85c0fb",
+  "source": "https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls"
+ },
+ "macro/eia_henryhub_spot.xls": {
+  "bytes": 296448,
+  "retrieved_utc": "2026-11-29T01:41:23+00:00",
+  "sha256": "07e6d824468acb67ddae87ad2d8eba3789b1d5b5d9e4d15e92eec2641e4e15ce",
+  "source": "https://www.eia.gov/dnav/ng/hist_xls/RNGWHHDd.xls"
+ },
+ "macro/eia_wti_spot.xls": {
+  "bytes": 472576,
+  "retrieved_utc": "2026-11-29T01:41:22+00:00",
+  "sha256": "14ad9c3f78c0c82e5e03d78e721e3ab41cce62e18f9ead745bfbdfbb598b9309",
+  "source": "https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls"
+ },
+ "macro/ff_factors_daily.zip": {
+  "bytes": 178326,
+  "retrieved_utc": "2026-11-29T01:41:24+00:00",
+  "sha256": "96c23b88e651cbfff3740a53f8225e59ee39893371e96385a1d8125ec2cd9c89",
+  "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip"
+ },
+ "macro/fomc_calendars.html": {
+  "bytes": 166359,
+  "retrieved_utc": "2026-11-29T01:41:25+00:00",
+  "sha256": "7cd0b64ca1e91c5915709608064b3e37ff3deb5dd68a12c358cd2f2f80084394",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+ },
+ "macro/fomc_historical_2000.html": {
+  "bytes": 91585,
+  "retrieved_utc": "2026-11-29T01:41:25+00:00",
+  "sha256": "cf245438af52a08d2c08bc29c73ce62a5008c05b02cb2833ce6b6cb9398a338a",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2000.htm"
+ },
+ "macro/fomc_historical_2001.html": {
+  "bytes": 95852,
+  "retrieved_utc": "2026-11-29T01:41:26+00:00",
+  "sha256": "05fb676d0b1dd77d0c4bd73685560175c23e05767823b018bf3179db65b96c41",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2001.htm"
+ },
+ "macro/fomc_historical_2002.html": {
+  "bytes": 92910,
+  "retrieved_utc": "2026-11-29T01:41:27+00:00",
+  "sha256": "57678074da785cdfae126caabbd681b1b471ef1ffee3ab3d63a29050cc1faa34",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2002.htm"
+ },
+ "macro/fomc_historical_2003.html": {
+  "bytes": 96789,
+  "retrieved_utc": "2026-11-29T01:41:28+00:00",
+  "sha256": "ec02f71865a777b0d029312a6fd38289a7fb4cfe7f0cdf498e719c59b30ca2d2",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2003.htm"
+ },
+ "macro/fomc_historical_2004.html": {
+  "bytes": 92310,
+  "retrieved_utc": "2026-11-29T01:41:28+00:00",
+  "sha256": "ed484f7f77abb89e46dcf739b53745354f0f574de8b03389aab5a0f8fd4aeb85",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2004.htm"
+ },
+ "macro/fomc_historical_2005.html": {
+  "bytes": 92479,
+  "retrieved_utc": "2026-11-29T01:41:29+00:00",
+  "sha256": "c9d80f49dbdde1e1c12c79572c547a26715a893244cd1e7019dfae549e1b8bfd",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2005.htm"
+ },
+ "macro/fomc_historical_2006.html": {
+  "bytes": 92157,
+  "retrieved_utc": "2026-11-29T01:41:30+00:00",
+  "sha256": "dc6bbf89c912487795351243c62d5cf5f693ccb35502e655a520c73d23aa7889",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2006.htm"
+ },
+ "macro/fomc_historical_2007.html": {
+  "bytes": 94955,
+  "retrieved_utc": "2026-11-29T01:41:30+00:00",
+  "sha256": "09e3ec4cb9885604c9e34d2e6b601908c5ccfe36a70613c48a68643ddf52009f",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2007.htm"
+ },
+ "macro/fomc_historical_2008.html": {
+  "bytes": 100178,
+  "retrieved_utc": "2026-11-29T01:41:31+00:00",
+  "sha256": "90d77b397a487c8ffe22f483a3c882e8bf909e65acd2f774f40dfa0520d0a875",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2008.htm"
+ },
+ "macro/fomc_historical_2009.html": {
+  "bytes": 98428,
+  "retrieved_utc": "2026-11-29T01:41:32+00:00",
+  "sha256": "382ab65b34277ca825ac90af182e22b127f3a282fa80767f7e55d6f735c8a218",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2009.htm"
+ },
+ "macro/fomc_historical_2010.html": {
+  "bytes": 96396,
+  "retrieved_utc": "2026-11-29T01:41:32+00:00",
+  "sha256": "8efd528999dd15b408ba29bd23c34ac0ce131192da87040c3b6bf09add70445d",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2010.htm"
+ },
+ "macro/fomc_historical_2011.html": {
+  "bytes": 98403,
+  "retrieved_utc": "2026-11-29T01:41:33+00:00",
+  "sha256": "457d91ae0ddf336442ac5783d05030fd8b6209ecec4080c5e02cd825992294bb",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2011.htm"
+ },
+ "macro/fomc_historical_2012.html": {
+  "bytes": 98324,
+  "retrieved_utc": "2026-11-29T01:41:34+00:00",
+  "sha256": "df4a76688930d93ed5a617c499b0726d9ca0276564e158aa658950ab57dc2fea",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2012.htm"
+ },
+ "macro/fomc_historical_2013.html": {
+  "bytes": 95985,
+  "retrieved_utc": "2026-11-29T01:41:35+00:00",
+  "sha256": "4b0434932a98434a37149322834a518fc82e3d4c02ad22e56f734192629227df",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2013.htm"
+ },
+ "macro/fomc_historical_2014.html": {
+  "bytes": 96265,
+  "retrieved_utc": "2026-11-29T01:41:35+00:00",
+  "sha256": "9063db9fcdf08643e46048a61437f256e0712af2fd6efacaa9ce68238eee33e0",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2014.htm"
+ },
+ "macro/fomc_historical_2015.html": {
+  "bytes": 95417,
+  "retrieved_utc": "2026-11-29T01:41:36+00:00",
+  "sha256": "956feb14995a84c2b2c3dcecd60904a31586906cbd7475a4d82631827c1b244c",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2015.htm"
+ },
+ "macro/fomc_historical_2016.html": {
+  "bytes": 96005,
+  "retrieved_utc": "2026-11-29T01:41:37+00:00",
+  "sha256": "3556360b0e5134d7d76787b1f33ecfacd90afe4dbcf21928013ac47a77b2aa52",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2016.htm"
+ },
+ "macro/fomc_historical_2017.html": {
+  "bytes": 95376,
+  "retrieved_utc": "2026-11-29T01:41:38+00:00",
+  "sha256": "c0a6fb1d70f220d5903bad2e77cd3142e4932bcc22243c06f205c66f4d3f2ee4",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2017.htm"
+ },
+ "macro/fomc_historical_2018.html": {
+  "bytes": 95881,
+  "retrieved_utc": "2026-11-29T01:41:38+00:00",
+  "sha256": "8c6dea70e8fb702a7fc9abdd9ea0b4c25fadcc0b5c09214e22ab96a76c1a5e58",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2018.htm"
+ },
+ "macro/fomc_historical_2019.html": {
+  "bytes": 97520,
+  "retrieved_utc": "2026-11-29T01:41:39+00:00",
+  "sha256": "65d483492f4ae57ac25d33b4a529afeb07b7223a07e0ec975fc90ece7c7f4af6",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2019.htm"
+ },
+ "macro/fomc_historical_2020.html": {
+  "bytes": 98731,
+  "retrieved_utc": "2026-11-29T01:41:40+00:00",
+  "sha256": "df6e92b711c3dcd124ab52a101d3295b9a983f3ab2680ecf0fe2d8803f65eb18",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm"
+ },
+ "macro/h15_treasury_cmt.csv": {
+  "bytes": 624662,
+  "retrieved_utc": "2026-11-29T01:41:21+00:00",
+  "sha256": "ba02c0b9ac92fa32ba6a44b84b3adeb55eb3217e0b2b56aac30a883b263c2958",
+  "source": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78&lastobs=&from=01%2F01%2F1990&to=12%2F31%2F2030&filetype=csv&label=include&layout=seriescolumn"
+ },
+ "sec/AAPL_companyfacts.json": {
+  "bytes": 3859564,
+  "retrieved_utc": "2026-11-29T01:40:48+00:00",
+  "sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+  "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json"
+ },
+ "sec/AAPL_sub_CIK0000320193-submissions-001.json": {
+  "bytes": 207073,
+  "retrieved_utc": "2026-11-29T01:40:49+00:00",
+  "sha256": "fc0aa394bd9202daa3a099c01d6f70ba412f22c2c61befb1169879b5690017b3",
+  "source": "https://data.sec.gov/submissions/CIK0000320193-submissions-001.json"
+ },
+ "sec/AAPL_submissions.json": {
+  "bytes": 164799,
+  "retrieved_utc": "2026-11-29T01:40:48+00:00",
+  "sha256": "11b7ed95c9b13eb0900649dc5ca9ff0a2736dd7bce7111761dcacae758ff45ad",
+  "source": "https://data.sec.gov/submissions/CIK0000320193.json"
+ },
+ "sec/BRK-B_companyfacts.json": {
+  "bytes": 2846771,
+  "retrieved_utc": "2026-11-29T01:40:50+00:00",
+  "sha256": "ecdd61c2ed055d8c38a9ba64cd3135a27f94580d3a35eba1aad6bd8352f7896c",
+  "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001067983.json"
+ },
+ "sec/BRK-B_sub_CIK0001067983-submissions-001.json": {
+  "bytes": 231528,
+  "retrieved_utc": "2026-11-29T01:40:51+00:00",
+  "sha256": "9d78aabfd75fc9d77e33fa6235f485318452100dd76c7290c91461ecbe85f5a3",
+  "source": "https://data.sec.gov/submissions/CIK0001067983-submissions-001.json"
+ },
+ "sec/BRK-B_submissions.json": {
+  "bytes": 164079,
+  "retrieved_utc": "2026-11-29T01:40:50+00:00",
+  "sha256": "a606a971fbcf45df3afa5175e865b09e375adb7bd3d1b39997b34aca05f0891e",
+  "source": "https://data.sec.gov/submissions/CIK0001067983.json"
+ },
+ "sec/LLY_companyfacts.json": {
+  "bytes": 3550873,
+  "retrieved_utc": "2026-11-29T01:40:56+00:00",
+  "sha256": "72ec001637e16887021c76251eaf05056bdaaf9a4e68ef62316b9be99861dbdc",
+  "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000059478.json"
+ },
+ "sec/LLY_sub_CIK0000059478-submissions-001.json": {
+  "bytes": 318779,
+  "retrieved_utc": "2026-11-29T01:40:57+00:00",
+  "sha256": "37bd28dce13918a71ddb0a4866ba406e4bdf9d8054ea215369ce37a15ad4ebc3",
+  "source": "https://data.sec.gov/submissions/CIK0000059478-submissions-001.json"
+ },
+ "sec/LLY_sub_CIK0000059478-submissions-002.json": {
+  "bytes": 149415,
+  "retrieved_utc": "2026-11-29T01:40:58+00:00",
+  "sha256": "c29aeb3995232445cec6e74940f35195412f5ea4a33e9e318f66805118cbece1",
+  "source": "https://data.sec.gov/submissions/CIK0000059478-submissions-002.json"
+ },
+ "sec/LLY_submissions.json": {
+  "bytes": 158892,
+  "retrieved_utc": "2026-11-29T01:40:56+00:00",
+  "sha256": "c4ec521bfbd0830ccaf2169b247f9492c59b3730482e12b57063ffc1209e3ea8",
+  "source": "https://data.sec.gov/submissions/CIK0000059478.json"
+ },
+ "sec/V_companyfacts.json": {
+  "bytes": 3693161,
+  "retrieved_utc": "2026-11-29T01:40:51+00:00",
+  "sha256": "ac85fe9b07ad93c9794908d5537c5ebe2f3551af882c3b84fba87bd1b0d76023",
+  "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001403161.json"
+ },
+ "sec/V_sub_CIK0001403161-submissions-001.json": {
+  "bytes": 117046,
+  "retrieved_utc": "2026-11-29T01:40:53+00:00",
+  "sha256": "c5d53a9a7d3e6264c15d57505880b9388afaca3df0e086aae1f532f3dd95b069",
+  "source": "https://data.sec.gov/submissions/CIK0001403161-submissions-001.json"
+ },
+ "sec/V_submissions.json": {
+  "bytes": 159037,
+  "retrieved_utc": "2026-11-29T01:40:52+00:00",
+  "sha256": "816d004a0fb28e0c366c4c05bf825251fac34964626da430f998f6b9e547162c",
+  "source": "https://data.sec.gov/submissions/CIK0001403161.json"
+ },
+ "sec/WMT_companyfacts.json": {
+  "bytes": 3771831,
+  "retrieved_utc": "2026-11-29T01:40:54+00:00",
+  "sha256": "49330f98609f70fcef4054edc90bc811398a58c4bf26dc0b218d607967a8dbe4",
+  "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json"
+ },
+ "sec/WMT_sub_CIK0000104169-submissions-001.json": {
+  "bytes": 313453,
+  "retrieved_utc": "2026-11-29T01:40:55+00:00",
+  "sha256": "2cfb6e948e44f7c2e695ea475979df3d6d5dffb5a38ded7dbfd9644526f64844",
+  "source": "https://data.sec.gov/submissions/CIK0000104169-submissions-001.json"
+ },
+ "sec/WMT_sub_CIK0000104169-submissions-002.json": {
+  "bytes": 228410,
+  "retrieved_utc": "2026-11-29T01:40:55+00:00",
+  "sha256": "c90ef88d270d58b94f5d69a371a2de0af886326dbc6679ebc56aa741f56b6fab",
+  "source": "https://data.sec.gov/submissions/CIK0000104169-submissions-002.json"
+ },
+ "sec/WMT_submissions.json": {
+  "bytes": 158134,
+  "retrieved_utc": "2026-11-29T01:40:54+00:00",
+  "sha256": "af5d4ada1d8b196d60892e2f9d88176154566b781c459a778bfd0f9450c415de",
+  "source": "https://data.sec.gov/submissions/CIK0000104169.json"
+ },
+ "sec/XOM_companyfacts.json": {
+  "bytes": 3122723,
+  "retrieved_utc": "2026-11-29T01:40:59+00:00",
+  "sha256": "9b95535419e5662e3deed01de803e83deead477a4c81316e1c45186368fdd8b8",
+  "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000034088.json"
+ },
+ "sec/XOM_sub_CIK0000034088-submissions-001.json": {
+  "bytes": 316569,
+  "retrieved_utc": "2026-11-29T01:41:00+00:00",
+  "sha256": "e806a24ea2b1133597e14964f139cc353df5a669f1db8e2ee7d327173474bb89",
+  "source": "https://data.sec.gov/submissions/CIK0000034088-submissions-001.json"
+ },
+ "sec/XOM_sub_CIK0000034088-submissions-002.json": {
+  "bytes": 89065,
+  "retrieved_utc": "2026-11-29T01:41:00+00:00",
+  "sha256": "14a22c25d87b8859efd1bb8d785ed63f9da36b7ea1b2564b45c3004d69e2a229",
+  "source": "https://data.sec.gov/submissions/CIK0000034088-submissions-002.json"
+ },
+ "sec/XOM_submissions.json": {
+  "bytes": 162976,
+  "retrieved_utc": "2026-11-29T01:40:59+00:00",
+  "sha256": "79aacad669ef044bf654934b659b9fda89514e0ba5514838dbfb787d53e48773",
+  "source": "https://data.sec.gov/submissions/CIK0000034088.json"
+ }
+}

@@ -1,0 +1,251 @@
+date,scheduled,label
+2000-02-02,True,February 1-2 Meeting - 2000
+2000-03-21,True,March 21 Meeting - 2000
+2000-05-16,True,May 16 Meeting - 2000
+2000-06-28,True,June 27-28 Meeting - 2000
+2000-08-22,True,August 22 Meeting - 2000
+2000-10-03,True,October 3 Meeting - 2000
+2000-11-15,True,November 15 Meeting - 2000
+2000-12-19,True,December 19 Meeting - 2000
+2001-01-03,False,January 3 Conference Call - 2001
+2001-01-31,True,January 30-31 Meeting - 2001
+2001-03-20,True,March 20 Meeting - 2001
+2001-04-11,False,April 11 Conference Call - 2001
+2001-04-18,False,April 18 Conference Call - 2001
+2001-05-15,True,May 15 Meeting - 2001
+2001-06-27,True,June 26-27 Meeting - 2001
+2001-08-21,True,August 21 Meeting - 2001
+2001-09-13,False,September 13 Conference Call - 2001
+2001-09-17,False,September 17 Conference Call - 2001
+2001-10-02,True,October 2 Meeting - 2001
+2001-11-06,True,November 6 Meeting - 2001
+2001-12-11,True,December 11 Meeting - 2001
+2002-01-30,True,January 29-30 Meeting - 2002
+2002-03-19,True,March 19 Meeting - 2002
+2002-05-07,True,May 7 Meeting - 2002
+2002-06-26,True,June 25-26 Meeting - 2002
+2002-08-13,True,August 13 Meeting - 2002
+2002-09-24,True,September 24 Meeting - 2002
+2002-11-06,True,November 6 Meeting - 2002
+2002-12-10,True,December 10 Meeting - 2002
+2003-01-29,True,January 28-29 Meeting - 2003
+2003-03-18,True,March 18 Meeting - 2003
+2003-03-25,False,March 25 Conference Call - 2003
+2003-04-01,False,April 1 Conference Call - 2003
+2003-04-08,False,April 8 Conference Call - 2003
+2003-04-16,False,April 16 Conference Call - 2003
+2003-05-06,True,May 6 Meeting - 2003
+2003-06-25,True,June 24-25 Meeting - 2003
+2003-08-12,True,August 12 Meeting - 2003
+2003-09-15,True,September 15 Meeting - 2003
+2003-09-16,True,September 16 Meeting - 2003
+2003-10-28,True,October 28 Meeting - 2003
+2003-12-09,True,December 9 Meeting - 2003
+2004-01-28,True,January 27-28 Meeting - 2004
+2004-03-16,True,March 16 Meeting - 2004
+2004-05-04,True,May 4 Meeting - 2004
+2004-06-30,True,June 29-30 Meeting - 2004
+2004-08-10,True,August 10 Meeting - 2004
+2004-09-21,True,September 21 Meeting - 2004
+2004-11-10,True,November 10 Meeting - 2004
+2004-12-14,True,December 14 Meeting - 2004
+2005-02-02,True,February 1-2 Meeting - 2005
+2005-03-22,True,March 22 Meeting - 2005
+2005-05-03,True,May 3 Meeting - 2005
+2005-06-30,True,June 29-30 Meeting - 2005
+2005-08-09,True,August 9 Meeting - 2005
+2005-09-20,True,September 20 Meeting - 2005
+2005-11-01,True,November 1 Meeting - 2005
+2005-12-13,True,December 13 Meeting - 2005
+2006-01-31,True,January 31 Meeting - 2006
+2006-03-28,True,March 27-28 Meeting - 2006
+2006-05-10,True,May 10 Meeting - 2006
+2006-06-29,True,June 28-29 Meeting - 2006
+2006-08-08,True,August 8 Meeting - 2006
+2006-09-20,True,September 20 Meeting - 2006
+2006-10-25,True,October 24-25 Meeting - 2006
+2006-12-12,True,December 12 Meeting - 2006
+2007-01-31,True,January 30-31 Meeting - 2007
+2007-03-21,True,March 20-21 Meeting - 2007
+2007-05-09,True,May 9 Meeting - 2007
+2007-06-28,True,June 27-28 Meeting - 2007
+2007-08-07,True,August 7 Meeting - 2007
+2007-08-10,False,August 10 Conference Call - 2007
+2007-08-16,False,August 16 Conference Call - 2007
+2007-09-18,True,September 18 Meeting - 2007
+2007-10-31,True,October 30-31 Meeting - 2007
+2007-12-06,False,December 6 Conference Call - 2007
+2007-12-11,True,December 11 Meeting - 2007
+2008-01-09,False,January 9 Conference Call - 2008
+2008-01-21,False,January 21 Conference Call - 2008
+2008-01-30,True,January 29-30 Meeting - 2008
+2008-03-10,False,March 10 Conference Call - 2008
+2008-03-18,True,March 18 Meeting - 2008
+2008-04-30,True,April 29-30 Meeting - 2008
+2008-06-25,True,June 24-25 Meeting - 2008
+2008-07-24,False,July 24 Conference Call - 2008
+2008-08-05,True,August 5 Meeting - 2008
+2008-09-16,True,September 16 Meeting - 2008
+2008-09-29,False,September 29 Conference Call - 2008
+2008-10-07,False,October 7 Conference Call - 2008
+2008-10-29,True,October 28-29 Meeting - 2008
+2008-12-16,True,December 15-16 Meeting - 2008
+2009-01-16,False,January 16 Conference Call - 2009
+2009-01-28,True,January 27-28 Meeting - 2009
+2009-02-07,False,February 7 Conference Call - 2009
+2009-03-18,True,March 17-18 Meeting - 2009
+2009-04-29,True,April 28-29 Meeting - 2009
+2009-06-03,False,June 3 Conference Call - 2009
+2009-06-24,True,June 23-24 Meeting - 2009
+2009-08-12,True,August 11-12 Meeting - 2009
+2009-09-23,True,September 22-23 Meeting - 2009
+2009-11-04,True,November 3-4 Meeting - 2009
+2009-12-16,True,December 15-16 Meeting - 2009
+2010-01-27,True,January 26-27 Meeting - 2010
+2010-03-16,True,March 16 Meeting - 2010
+2010-04-28,True,April 27-28 Meeting - 2010
+2010-05-09,False,May 9 Conference Call - 2010
+2010-06-23,True,June 22-23 Meeting - 2010
+2010-08-10,True,August 10 Meeting - 2010
+2010-09-21,True,September 21 Meeting - 2010
+2010-10-15,False,October 15 Conference Call - 2010
+2010-11-03,True,November 2-3 Meeting - 2010
+2010-12-14,True,December 14 Meeting - 2010
+2011-01-26,True,January 25-26 Meeting - 2011
+2011-03-15,True,March 15 Meeting - 2011
+2011-04-27,True,April 26-27 Meeting - 2011
+2011-06-22,True,June 21-22 Meeting - 2011
+2011-08-01,False,August 1 Conference Call - 2011
+2011-08-09,True,August 9 Meeting - 2011
+2011-09-21,True,September 20-21 Meeting - 2011
+2011-11-02,True,November 1-2 Meeting - 2011
+2011-11-28,False,November 28 Conference Call - 2011
+2011-12-13,True,December 13 Meeting - 2011
+2012-01-25,True,January 24-25 Meeting - 2012
+2012-03-13,True,March 13 Meeting - 2012
+2012-04-25,True,April 24-25 Meeting - 2012
+2012-06-20,True,June 19-20 Meeting - 2012
+2012-07-31,True,July 31-August 1  Meeting - 2012
+2012-09-13,True,September 12-13 Meeting - 2012
+2012-10-24,True,October 23-24 Meeting - 2012
+2012-12-12,True,December 11-12 Meeting - 2012
+2013-01-30,True,January 29-30 Meeting - 2013
+2013-03-20,True,March 19-20 Meeting - 2013
+2013-05-01,True,April/May 30-1 Meeting - 2013
+2013-06-19,True,June 18-19 Meeting - 2013
+2013-07-31,True,July 30-31 Meeting - 2013
+2013-09-18,True,September 17-18 Meeting - 2013
+2013-10-30,True,October 29-30 Meeting - 2013
+2013-12-18,True,December 17-18 Meeting - 2013
+2014-01-29,True,January 28-29 Meeting - 2014
+2014-03-19,True,March 18-19 Meeting - 2014
+2014-04-30,True,April 29-30 Meeting - 2014
+2014-06-18,True,June 17-18 Meeting - 2014
+2014-07-30,True,July 29-30 Meeting - 2014
+2014-09-17,True,September 16-17 Meeting - 2014
+2014-10-29,True,October 28-29 Meeting - 2014
+2014-12-17,True,December 16-17 Meeting - 2014
+2015-01-28,True,January 27-28 Meeting - 2015
+2015-03-18,True,March 17-18 Meeting - 2015
+2015-04-29,True,April 28-29 Meeting - 2015
+2015-06-17,True,June 16-17 Meeting - 2015
+2015-07-29,True,July 28-29 Meeting - 2015
+2015-09-17,True,September 16-17 Meeting - 2015
+2015-10-28,True,October 27-28 Meeting - 2015
+2015-12-16,True,December 15-16 Meeting - 2015
+2016-01-27,True,January 26-27 Meeting - 2016
+2016-03-16,True,March 15-16 Meeting - 2016
+2016-04-27,True,April 26-27 Meeting - 2016
+2016-06-15,True,June 14-15 Meeting - 2016
+2016-07-27,True,July 26-27 Meeting - 2016
+2016-09-21,True,September 20-21 Meeting - 2016
+2016-11-02,True,November 1-2 Meeting - 2016
+2016-12-14,True,December 13-14 Meeting - 2016
+2017-03-15,True,March 14-15 Meeting - 2017
+2017-05-03,True,May 2-3 Meeting - 2017
+2017-06-14,True,June 13-14 Meeting - 2017
+2017-07-26,True,July 25-26 Meeting - 2017
+2017-09-20,True,September 19-20 Meeting - 2017
+2017-12-13,True,December 12-13 Meeting - 2017
+2018-01-31,True,January 30-31 Meeting - 2018
+2018-03-21,True,March 20-21 Meeting - 2018
+2018-05-02,True,May 1-2 Meeting - 2018
+2018-06-13,True,June 12-13 Meeting - 2018
+2018-09-26,True,September 25-26 Meeting - 2018
+2018-11-08,True,November 7-8 Meeting - 2018
+2018-12-19,True,December 18-19 Meeting - 2018
+2019-01-30,True,January 29-30 Meeting - 2019
+2019-03-20,True,March 19-20 Meeting - 2019
+2019-05-01,True,April/May 30-1 Meeting - 2019
+2019-06-19,True,June 18-19 Meeting - 2019
+2019-07-31,True,July 30-31 Meeting - 2019
+2019-09-18,True,September 17-18 Meeting - 2019
+2019-10-30,True,October 29-30 Meeting - 2019
+2019-12-11,True,December 10-11 Meeting - 2019
+2020-01-29,True,January 28-29 Meeting - 2020
+2020-03-02,False,March 2 (unscheduled) Meeting - 2020
+2020-03-15,False,March 15 (unscheduled) Meeting - 2020
+2020-03-18,True,March 17-18 (cancelled) Meeting - 2020
+2020-04-29,True,April 28-29 Meeting - 2020
+2020-06-10,True,June 9-10 Meeting - 2020
+2020-07-29,True,July 28-29 Meeting - 2020
+2020-09-16,True,September 15-16 Meeting - 2020
+2020-11-05,True,November 4-5 Meeting - 2020
+2020-12-16,True,December 15-16 Meeting - 2020
+2021-01-27,True,January 26-27 2021
+2021-03-17,True,March 16-17* 2021
+2021-04-28,True,April 27-28 2021
+2021-06-16,True,June 15-16* 2021
+2021-07-28,True,July 27-28 2021
+2021-09-22,True,September 21-22* 2021
+2021-11-03,True,November 2-3 2021
+2021-12-15,True,December 14-15* 2021
+2022-01-26,True,January 25-26 2022
+2022-03-16,True,March 15-16* 2022
+2022-05-04,True,May 3-4 2022
+2022-06-15,True,June 14-15* 2022
+2022-07-27,True,July 26-27 2022
+2022-09-21,True,September 20-21* 2022
+2022-11-02,True,November 1-2 2022
+2022-12-14,True,December 13-14* 2022
+2023-02-01,True,Feb 31-1 2023
+2023-03-22,True,March 21-22* 2023
+2023-05-03,True,May 2-3 2023
+2023-06-14,True,June 13-14* 2023
+2023-07-26,True,July 25-26 2023
+2023-09-20,True,September 19-20* 2023
+2023-11-01,True,Nov 31-1 2023
+2023-12-13,True,December 12-13* 2023
+2024-01-31,True,January 30-31 2024
+2024-03-20,True,March 19-20* 2024
+2024-05-01,True,May 30-1 2024
+2024-06-12,True,June 11-12* 2024
+2024-07-31,True,July 30-31 2024
+2024-09-18,True,September 17-18* 2024
+2024-11-07,True,November 6-7 2024
+2024-12-18,True,December 17-18* 2024
+2025-01-29,True,January 28-29 2025
+2025-03-19,True,March 18-19* 2025
+2025-05-07,True,May 6-7 2025
+2025-06-18,True,June 17-18* 2025
+2025-07-30,True,July 29-30 2025
+2025-08-22,False,August 22 (notation vote) 2025
+2025-09-17,True,September 16-17* 2025
+2025-10-29,True,October 28-29 2025
+2025-12-10,True,December 9-10* 2025
+2026-01-28,True,January 27-28 2026
+2026-03-18,True,March 17-18* 2026
+2026-04-29,True,April 28-29 2026
+2026-06-17,True,June 16-17* 2026
+2026-07-29,True,July 28-29 2026
+2026-09-16,True,September 15-16* 2026
+2026-10-28,True,October 27-28 2026
+2026-12-09,True,December 8-9* 2026
+2027-01-27,True,January 26-27 2027
+2027-03-17,True,March 16-17 2027
+2027-04-28,True,April 27-28 2027
+2027-06-09,True,June 8-9 2027
+2027-07-28,True,July 27-28 2027
+2027-09-15,True,September 14-15 2027
+2027-10-27,True,October 26-27 2027
+2027-11-17,True,November 16-17 2027

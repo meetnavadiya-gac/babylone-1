@@ -1,0 +1,27 @@
+# Data configuration.
+# price_provider: tiingo | yahoo | nasdaq   (null = not yet authorised; price ingestion refuses to run)
+price_provider: null
+start: "1999-01-01"
+
+# Chronological research partitions (inclusive end dates). The test partition is sealed: the loader
+# raises if research code requests data past `validation_end` without QUANTLAB_UNSEAL_TEST=1.
+partitions:
+  train_end: "2015-12-31"
+  validation_end: "2020-12-31"
+
+etf_symbols: [SPY, QQQ, DIA, IWM, XLK, XLF, XLP, XLV, XLE, XLY, XLI, XLU, TLT, IEF, SHY, HYG, LQD, GLD, USO, KIE, XRT, IHE]
+
+symbols:
+  tiingo: [AAPL, BRK-B, V, WMT, LLY, XOM,
+           SPY, QQQ, DIA, IWM, XLK, XLF, XLP, XLV, XLE, XLY, XLI, XLU,
+           TLT, IEF, SHY, HYG, LQD, GLD, USO, KIE, XRT, IHE,
+           MSFT, MA, CVX, COST, TGT, JNJ, MRK, PFE, NVO, JPM]
+  yahoo:  [AAPL, BRK-B, V, WMT, LLY, XOM,
+           SPY, QQQ, DIA, IWM, XLK, XLF, XLP, XLV, XLE, XLY, XLI, XLU,
+           TLT, IEF, SHY, HYG, LQD, GLD, USO, KIE, XRT, IHE,
+           MSFT, MA, CVX, COST, TGT, JNJ, MRK, PFE, NVO, JPM,
+           ^GSPC, ^NDX, ^DJI, ^RUT, ^VXN, ^OVX, ^VIX3M, DX-Y.NYB, CL=F, NG=F, BZ=F, GC=F]
+  nasdaq: [AAPL, BRK-B, V, WMT, LLY, XOM,
+           SPY, QQQ, DIA, IWM, XLK, XLF, XLP, XLV, XLE, XLY, XLI, XLU,
+           TLT, IEF, SHY, HYG, LQD, GLD, USO, KIE, XRT, IHE,
+           MSFT, MA, CVX, COST, TGT, JNJ, MRK, PFE, NVO, JPM]

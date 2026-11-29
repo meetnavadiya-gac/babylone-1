@@ -1,0 +1,9 @@
+# Market data is re-downloadable via `python -m quantlab.data.ingest`; vendor data is not redistributed.
+data/raw/
+data/processed/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+paper_state/
