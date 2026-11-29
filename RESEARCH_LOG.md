@@ -45,3 +45,17 @@ execution model, discovery gates and the acceptance criteria for the sealed test
 data exists in the project.
 
 **Trial counter:** 0 hypotheses tested on price data.
+
+**Owner decisions (same day).**
+* Price source: **Tiingo EOD** via `TIINGO_API_KEY` stored in the cloud environment (not in chat, not in the
+  repository). `config/data.yaml` set to `price_provider: tiingo`. Yahoo is not used.
+* SEC contact e-mail: **not sent**. XOM's Q2/Q3-2026 earnings timestamps remain a documented gap.
+* The token was not present in this session (environment secrets load at session start), so price ingestion
+  has still not run. Trial counter remains 0.
+
+**Next session — exact resume steps.**
+1. `python -m quantlab.data.ingest --only prices` then `python -m quantlab.data.normalize`; read
+   `reports/tables/price_quality_report.csv`; confirm history depth per symbol (design assumes data from ≥ 2000;
+   V from its 2008 IPO).
+2. Retry CPI (`--only macro`); fix the FOMC 2017–18 heading parse; add the XOM pre-announcement filter.
+3. Phase Three behavioural profiles on data ≤ 2020-12-31 only, then Phases Four–Seven, freeze, unseal once.

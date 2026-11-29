@@ -1,6 +1,6 @@
 # Data configuration.
-# price_provider: tiingo | yahoo | nasdaq   (null = not yet authorised; price ingestion refuses to run)
-price_provider: null
+# price_provider: tiingo (chosen by the owner 2026-11-29) | yahoo | nasdaq. Tiingo needs TIINGO_API_KEY in the environment.
+price_provider: tiingo
 start: "1999-01-01"
 
 # Chronological research partitions (inclusive end dates). The test partition is sealed: the loader

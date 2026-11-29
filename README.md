@@ -11,7 +11,7 @@ U.S. mega caps — with "no validated edge, hold the stock" treated as a legitim
 | Phase | Status |
 |---|---|
 | 1 Methodology review | done — `reports/01_phase1_methodology_review.md` |
-| 2 Data acquisition | official sources ingested; **equity price source awaiting authorisation** — `reports/03_data_catalogue.md` |
+| 2 Data acquisition | official sources ingested; **prices: Tiingo chosen, awaiting `TIINGO_API_KEY` in the environment** — `reports/03_data_catalogue.md` |
 | Validation framework / pre-registration | done — `reports/02_validation_framework.md` |
 | Core framework (engine, features, statistics, seal) | done, 25 tests passing |
 | 3–13 Behavioural profiles → strategies → sealed test → portfolio | not started (blocked on prices) |
