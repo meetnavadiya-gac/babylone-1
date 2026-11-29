@@ -27,7 +27,7 @@ from pathlib import Path
 
 import requests
 
-from .universe import CIK
+from .universe import CIK, ciks
 
 ROOT = Path(__file__).resolve().parents[3]
 RAW = ROOT / "data" / "raw"
@@ -72,17 +72,19 @@ def fname(sym: str) -> str:
 
 
 def ingest_sec(manifest):
-    for sym, cik in CIK.items():
-        c = f"{cik:010d}"
-        r = http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c}.json")
-        save_raw(RAW / "sec" / f"{fname(sym)}_companyfacts.json", r.content, manifest, r.url)
-        r = http_get(f"https://data.sec.gov/submissions/CIK{c}.json")
-        save_raw(RAW / "sec" / f"{fname(sym)}_submissions.json", r.content, manifest, r.url)
-        for f in json.loads(r.content)["filings"].get("files", []):
+    for sym in CIK:
+        for k, cik in enumerate(ciks(sym)):
+            c = f"{cik:010d}"
+            tag = fname(sym) if k == 0 else f"{fname(sym)}~{k}"   # "~k" = k-th successor registrant
+            r = http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c}.json")
+            save_raw(RAW / "sec" / f"{tag}_companyfacts.json", r.content, manifest, r.url)
+            r = http_get(f"https://data.sec.gov/submissions/CIK{c}.json")
+            save_raw(RAW / "sec" / f"{tag}_submissions.json", r.content, manifest, r.url)
+            for f in json.loads(r.content)["filings"].get("files", []):
+                time.sleep(0.3)
+                rr = http_get(f"https://data.sec.gov/submissions/{f['name']}")
+                save_raw(RAW / "sec" / f"{tag}_sub_{f['name']}", rr.content, manifest, rr.url)
             time.sleep(0.3)
-            rr = http_get(f"https://data.sec.gov/submissions/{f['name']}")
-            save_raw(RAW / "sec" / f"{fname(sym)}_sub_{f['name']}", rr.content, manifest, rr.url)
-        time.sleep(0.3)
         print("sec", sym)
 
 

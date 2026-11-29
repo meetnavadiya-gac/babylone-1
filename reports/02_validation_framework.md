@@ -115,3 +115,12 @@ the field carries the unconditional base rate and is labelled as such.
 A stock is expected to end in NOT VALIDATED if its discovered patterns fail to replicate in validation, if
 only isolated parameter cells work, or if the test alpha is non-positive. That outcome is a legitimate result
 of this project and will be reported with the same prominence as a success.
+
+## Amendments
+
+The text above is unchanged since it was first committed. Amendments are listed here with their date and
+whether price data had been seen.
+
+| # | Date | Price data seen? | Change | Where |
+|---|---|---|---|---|
+| 1 | 2026-11-29 | No | Hypothesis registry fixed (62 conditions, one threshold each). Stricter confirmation tier **G2-strict** added after measuring the gates' false-positive rate on synthetic no-edge data; only G2-strict survivors may seed a strategy at G3. G1 and G2 are still computed and reported as registered | `04_hypothesis_registry.md` |

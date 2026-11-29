@@ -11,10 +11,12 @@ U.S. mega caps — with "no validated edge, hold the stock" treated as a legitim
 | Phase | Status |
 |---|---|
 | 1 Methodology review | done — `reports/01_phase1_methodology_review.md` |
-| 2 Data acquisition | official sources ingested; **prices: Tiingo chosen, awaiting `TIINGO_API_KEY` in the environment** — `reports/03_data_catalogue.md` |
-| Validation framework / pre-registration | done — `reports/02_validation_framework.md` |
-| Core framework (engine, features, statistics, seal) | done, 25 tests passing |
-| 3–13 Behavioural profiles → strategies → sealed test → portfolio | not started (blocked on prices) |
+| 2 Data acquisition | official sources ingested and cleaned; **prices: Tiingo chosen, still not downloadable — the credential is not reaching Tiingo's data endpoints** — `reports/03_data_catalogue.md` |
+| Validation framework / pre-registration | done — `reports/02_validation_framework.md` (+ Amendment 1) |
+| Hypothesis registry and gate calibration | done, before any price data — `reports/04_hypothesis_registry.md` |
+| Core framework (engine, features, statistics, seal) | done |
+| 3 Behavioural profiles, 4 edge discovery | code written and tested on synthetic data (44 tests passing); **not run on market data** |
+| 5–13 Regimes → strategies → sealed test → portfolio | not started (blocked on prices) |
 
 `RESEARCH_LOG.md` is the running audit trail.
 
@@ -23,7 +25,9 @@ U.S. mega caps — with "no validated edge, hold the stock" treated as a legitim
 ```
 config/data.yaml            price provider, partitions, universe
 src/quantlab/data/          ingestion (official sources + pluggable price provider), point-in-time tables, sealed store
-src/quantlab/features/      causal feature library
+src/quantlab/features/      causal feature library, rule-based exchange calendar
+src/quantlab/signals/       the hypothesis registry (every condition tested, one threshold each)
+src/quantlab/research/      per-stock panel, behavioural profile, edge discovery (gates G1/G2), null calibration
 src/quantlab/backtest/      execution-explicit engines, performance metrics
 src/quantlab/analytics/     bootstrap, HAC, FDR, deflated Sharpe, PBO, reality check
 tests/                      execution correctness, look-ahead guards, seal
@@ -52,5 +56,29 @@ PYTHONPATH=src python -m quantlab.data.official
 python -m pytest tests -q
 ```
 
-Price ingestion (`--only prices`) runs only after `price_provider` is set in `config/data.yaml`.
+Once Tiingo accepts the credential (header `Authorization: Token <key>`, held by the environment or in
+`TIINGO_API_KEY`):
+
+```bash
+PYTHONPATH=src python -m quantlab.data.ingest --only prices
+```
+
+```bash
+PYTHONPATH=src python -m quantlab.data.normalize
+```
+
+```bash
+PYTHONPATH=src python -m quantlab.research.profile
+```
+
+```bash
+PYTHONPATH=src python -m quantlab.research.discovery
+```
+
+The gates' false-positive rate on synthetic no-edge data can be re-measured with:
+
+```bash
+PYTHONPATH=src python -m quantlab.research.null_calibration --n 100 --power 60
+```
+
 Market data is not committed; raw downloads are hashed in a manifest.

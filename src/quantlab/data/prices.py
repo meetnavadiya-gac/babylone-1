@@ -23,16 +23,25 @@ def load_cfg() -> dict:
 
 
 def _tiingo(symbols, start, manifest):
-    """Tiingo EOD (licensed vendor, free tier). Needs TIINGO_API_KEY in the environment."""
-    from .ingest import RAW, fname, http_get, save_raw
-    tok = os.environ.get("TIINGO_API_KEY")
-    if not tok:
-        raise SystemExit("TIINGO_API_KEY is not set; add it as an environment secret and re-run.")
+    """Tiingo EOD (licensed vendor). Credential: TIINGO_API_KEY in the environment, or - when the session's
+    network layer holds the credential and adds it to requests for api.tiingo.com - none here at all; a
+    placeholder is sent in the documented header and replaced in transit. The key never enters this process,
+    the manifest or the repository. Symbols already on disk are skipped, so an interrupted run can be resumed."""
+    from .ingest import RAW, Refused, fname, http_get, save_raw
+    hdr = {"Authorization": f"Token {os.environ.get('TIINGO_API_KEY') or 'supplied-by-network-layer'}",
+           "Content-Type": "application/json"}
+    try:  # one cheap authenticated call before the loop
+        http_get(f"https://api.tiingo.com/tiingo/daily/{symbols[0]}", headers=hdr, tries=1)
+    except Refused as e:
+        raise SystemExit(f"Tiingo refused the credential ({e}). Nothing was downloaded. Check that the Tiingo "
+                         "secret is sent as the header `Authorization: Token <key>` (or set TIINGO_API_KEY).")
     for s in symbols:
+        out = RAW / "prices_tiingo" / f"{fname(s)}.json"
+        if out.exists() and out.stat().st_size > 1000:
+            continue
         r = http_get(f"https://api.tiingo.com/tiingo/daily/{s}/prices",
-                     params={"startDate": start, "format": "json", "resampleFreq": "daily"},
-                     headers={"Authorization": f"Token {tok}", "Content-Type": "application/json"})
-        save_raw(RAW / "prices_tiingo" / f"{fname(s)}.json", r.content, manifest, r.url)
+                     params={"startDate": start, "format": "json", "resampleFreq": "daily"}, headers=hdr)
+        save_raw(out, r.content, manifest, r.url)
         print("tiingo", s, len(r.content))
         time.sleep(1.5)
 

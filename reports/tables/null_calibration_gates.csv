@@ -1,0 +1,10 @@
+,iid_normal,garch_t
+universes,100.0,100.0
+any_g1,0.17,0.21
+any_g2,0.1,0.13
+any_g2_strict,0.02,0.02
+mean_g1_tests,1.08,1.38
+mean_g1_conditions,0.47,0.53
+mean_g2_tests,0.41,0.55
+mean_g2_conditions,0.2,0.27
+max_g2_tests,19.0,12.0

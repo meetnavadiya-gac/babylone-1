@@ -84,10 +84,11 @@ def fomc_dates() -> pd.DataFrame:
             mon1, mon2, d1, d2, kind = m.groups()
             mon = mon2 or mon1
             day = int(d2 or d1)
-            if mon not in _MONTHS:
+            mnum = _MONTHS.get(mon) or _MABBR.get(mon[:3])  # 2017-18 pages abbreviate: "Jan/Feb 31-1 Meeting"
+            if mnum is None:
                 continue
             sched = kind == "Meeting" and "unscheduled" not in h.lower()
-            out.append((pd.Timestamp(y, _MONTHS[mon], day), sched, h))
+            out.append((pd.Timestamp(y, mnum, day), sched, h))
     # 2021+ calendar page: panels per year with month and date divs
     html = (RAW / "macro" / "fomc_calendars.html").read_text(errors="ignore")
     for pan in re.split(r'<div class="panel panel-default">', html)[1:]:
@@ -109,7 +110,13 @@ def fomc_dates() -> pd.DataFrame:
             sched = "unscheduled" not in dtxt.lower() and "notation" not in dtxt.lower()
             out.append((pd.Timestamp(y, mnum, int(nums[-1])), sched, f"{mon} {dtxt} {y}"))
     df = pd.DataFrame(out, columns=["date", "scheduled", "label"]).drop_duplicates("date").sort_values("date")
-    return df.reset_index(drop=True)
+    df = df.reset_index(drop=True)
+    # Two "Meeting" headings within three days (15 and 16 September 2003) are one meeting: the later date is the
+    # decision day; the earlier one is kept but not counted as scheduled.
+    s = df[df["scheduled"]]
+    dup = s.index[(s["date"].shift(-1) - s["date"]).dt.days <= 3]
+    df.loc[dup, "scheduled"] = False
+    return df
 
 
 def cpi():
@@ -128,20 +135,40 @@ def cpi():
 # ----------------------------------------------------------------------------- SEC
 
 
+def _sec_files(sym: str, kind: str) -> list[str]:
+    """Raw SEC files for a symbol, including successor registrants (stored as '<SYM>~k_...')."""
+    return sorted(glob.glob(str(RAW / "sec" / f"{sym}_{kind}*.json")) + glob.glob(str(RAW / "sec" / f"{sym}~*_{kind}*.json")))
+
+
 def _filings(sym: str) -> pd.DataFrame:
     rows = []
-    for f in sorted(glob.glob(str(RAW / "sec" / f"{sym}_sub*.json"))):
+    for f in _sec_files(sym, "sub"):
         j = json.loads(Path(f).read_text())
         r = j["filings"]["recent"] if "filings" in j else j
-        rows.append(pd.DataFrame({k: r[k] for k in ("accessionNumber", "filingDate", "acceptanceDateTime", "form", "items")}))
+        rows.append(pd.DataFrame({k: r[k] for k in ("accessionNumber", "filingDate", "reportDate",
+                                                    "acceptanceDateTime", "form", "items")}))
     df = pd.concat(rows, ignore_index=True).drop_duplicates("accessionNumber")
     df["accepted_et"] = (pd.to_datetime(df["acceptanceDateTime"], utc=True, errors="coerce")
                          .dt.tz_convert("America/New_York").dt.tz_localize(None))
     return df.sort_values("accepted_et").reset_index(drop=True)
 
 
+# Registrants whose results are published together with the 10-Q/10-K rather than through an Item 2.02 8-K.
+# Berkshire filed almost no earnings 8-Ks before 2018; its report is released with the periodic filing
+# (Friday after the close until 2017, the weekend before a Monday 06:00 acceptance since 2018).
+PERIODIC_FILING_IS_RELEASE = {"BRK-B"}
+RELEASE_WINDOW_DAYS = 75
+
+
+def _timing(ts: pd.Series) -> np.ndarray:
+    t = ts.dt.hour * 60 + ts.dt.minute
+    # Early EDGAR records carry a date only (00:00:00): time unknown -> conservatively 'post' (next session).
+    unknown = (t == 0) & (ts.dt.second == 0)
+    return np.where(unknown | (t >= 960), "post", np.where(t < 570, "pre", "intraday"))
+
+
 def earnings_events(sym: str) -> pd.DataFrame:
-    """Earnings releases = 8-K with Item 2.02 (Aug-2004+) or legacy Item 12 (2003-2004).
+    """Item 2.02 (Aug-2004+) / legacy Item 12 (2003-04) 8-Ks, with the quarterly results release identified.
 
     `accepted_et` is the EDGAR acceptance timestamp (US/Eastern). The first session that can react is:
       accepted before 09:30 on a session day  -> that day        (timing = 'pre')
@@ -149,14 +176,76 @@ def earnings_events(sym: str) -> pd.DataFrame:
       accepted after 16:00 / non-session day   -> next session    (timing = 'post')
     The session mapping itself is done against the price calendar in features (needs trading days).
     EDGAR acceptance can trail the press release by minutes; it never precedes it, so it is a safe upper bound.
+
+    Every registrant also files Item 2.02 for things that are not the quarterly release (monthly sales, guidance
+    updates, pre-announcements, analyst-meeting material, restatements). `primary` marks one release per fiscal
+    period, chosen mechanically and without reference to prices:
+      1. fiscal periods = report dates of the 10-Q / 10-K filings;
+      2. candidates = Item 2.02 8-Ks accepted after the period end, within RELEASE_WINDOW_DAYS, and no later than
+         the day the 10-Q/10-K for that period was accepted;
+      3. several candidates -> prefer the registrant's habitual time-of-day class, then the smallest distance
+         from its usual lag (median days from period end, per fiscal-quarter month, over unambiguous periods);
+      4. no candidate -> for PERIODIC_FILING_IS_RELEASE registrants the 10-Q/10-K acceptance is the event
+         (source = 'periodic'); otherwise the period has no event.
     """
     f = _filings(sym)
-    is_e = (f["form"].isin(["8-K", "8-K/A"])) & (f["items"].str.contains(r"(?:^|,)(?:2\.02|12)(?:,|$)", regex=True))
-    e = f[is_e & (f["form"] == "8-K")].copy()
-    t = e["accepted_et"].dt.hour * 60 + e["accepted_et"].dt.minute
-    e["timing"] = np.where(t < 570, "pre", np.where(t < 960, "intraday", "post"))
+    is_e = (f["form"] == "8-K") & (f["items"].str.contains(r"(?:^|,)(?:2\.02|12)(?:,|$)", regex=True))
+    e = f[is_e].copy()
+    e["timing"] = _timing(e["accepted_et"])
+    e["source"], e["primary"], e["fiscal_period_end"] = "8-K", False, pd.NaT
+    per = f[f["form"].isin(["10-Q", "10-K", "10-K405"]) & (f["reportDate"] != "")].copy()
+    per["pe"] = pd.to_datetime(per["reportDate"])
+    per = per.sort_values("accepted_et").reset_index(drop=True)
+    # EDGAR occasionally carries the filing date in reportDate (WMT FY2009 10-K, XOM Q3-2012 10-Q). A period end
+    # less than ten days before acceptance is impossible; replace it with the previous period end + 3 months.
+    for k in range(1, len(per)):
+        if (per.at[k, "accepted_et"] - per.at[k, "pe"]).days < 10:
+            per.at[k, "pe"] = per.at[k - 1, "pe"] + pd.DateOffset(months=3) + pd.offsets.MonthEnd(0)
+    per = per.drop_duplicates("pe", keep="first").sort_values("pe")
+    win = pd.Timedelta(days=RELEASE_WINDOW_DAYS)
+    # Fallback pool: 8-Ks whose item list is exhibits only ("9.01"). LLY's Q4-2015 and Q1-2016 releases were
+    # filed that way. Used only for a period with no Item 2.02 candidate.
+    x9 = f[(f["form"] == "8-K") & (f["items"] == "9.01")].copy()
+    x9["timing"] = _timing(x9["accepted_et"])
+    x9["source"], x9["primary"], x9["fiscal_period_end"] = "8-K (exhibit-only)", False, pd.NaT
+    e = pd.concat([e, x9]).sort_values("accepted_et").reset_index(drop=True)
+    is202 = (e["source"] == "8-K").to_numpy()
+    cands = {}
+    periods = list(zip(per["pe"], per["accepted_et"]))
+    if len(per):  # latest quarter: released, but its 10-Q/10-K is not filed yet
+        nxt = per["pe"].iloc[-1] + pd.DateOffset(months=3) + pd.offsets.MonthEnd(0)
+        if (e["accepted_et"] > nxt + pd.Timedelta(days=1)).any():
+            periods.append((nxt, pd.NaT))
+    for pe, acc in periods:
+        hi = pe + win if pd.isna(acc) else min(pe + win, acc.normalize() + pd.Timedelta(days=1))
+        inw = ((e["accepted_et"] > pe + pd.Timedelta(days=1)) & (e["accepted_et"] < hi)).to_numpy()
+        cands[pe] = e.index[inw & is202].tolist() or e.index[inw & ~is202].tolist()
+    single = [(pe, ix[0]) for pe, ix in cands.items() if len(ix) == 1 and is202[ix[0]]]
+    modal = e.loc[[i for _, i in single], "timing"].mode()
+    modal = modal.iloc[0] if len(modal) else "pre"
+    lag = pd.DataFrame([(pe.month, (e.at[i, "accepted_et"] - pe).days) for pe, i in single], columns=["m", "lag"])
+    ref_m, ref_all = lag.groupby("m")["lag"].median().to_dict(), (lag["lag"].median() if len(lag) else 30.0)
+    extra = []
+    for pe, ix in cands.items():
+        if ix:
+            ref = ref_m.get(pe.month, ref_all)
+            best = min(ix, key=lambda i: (e.at[i, "timing"] != modal, abs((e.at[i, "accepted_et"] - pe).days - ref)))
+            e.loc[best, ["primary", "fiscal_period_end"]] = [True, pe]
+        elif sym in PERIODIC_FILING_IS_RELEASE:
+            r = per[per["pe"] == pe].iloc[0]
+            extra.append({"accessionNumber": r["accessionNumber"], "filingDate": r["filingDate"],
+                          "accepted_et": r["accepted_et"], "items": r["form"], "source": "periodic",
+                          "primary": True, "fiscal_period_end": pe})
+    if extra:
+        x = pd.DataFrame(extra)
+        x["timing"] = _timing(x["accepted_et"])
+        e = pd.concat([e, x], ignore_index=True)
+    e = e[(e["source"] != "8-K (exhibit-only)") | e["primary"]]   # unused fallback filings are not events
     e["symbol"] = sym
-    return e[["symbol", "accessionNumber", "filingDate", "accepted_et", "timing", "items"]].reset_index(drop=True)
+    e["fiscal_period_end"] = pd.to_datetime(e["fiscal_period_end"])
+    e = e.sort_values("accepted_et")
+    return e[["symbol", "accessionNumber", "filingDate", "accepted_et", "timing", "items", "source", "primary",
+              "fiscal_period_end"]].reset_index(drop=True)
 
 
 FLOW_TAGS = {
@@ -197,7 +286,13 @@ def fundamentals(sym: str) -> pd.DataFrame:
     restatements are ignored) and `available` = that filing date. Quarterly flows are taken from ~3-month
     duration facts when present, else derived by differencing year-to-date facts (Q4 = FY - 9M).
     """
-    j = json.loads((RAW / "sec" / f"{sym}_companyfacts.json").read_text())
+    js = [json.loads(Path(f).read_text()) for f in _sec_files(sym, "companyfacts")]
+    j = {"facts": {"us-gaap": {}}}
+    for part in js:  # predecessor + successor registrants: concatenate the records of each tag/unit
+        for tag, node in part.get("facts", {}).get("us-gaap", {}).items():
+            dst = j["facts"]["us-gaap"].setdefault(tag, {"units": {}})
+            for unit, recs in node["units"].items():
+                dst["units"].setdefault(unit, []).extend(recs)
     frames = {}
     for name, tags in FLOW_TAGS.items():
         recs = []
@@ -240,7 +335,7 @@ def fundamentals(sym: str) -> pd.DataFrame:
             frames[name] = d.set_index("end")
     if not frames:
         return pd.DataFrame()
-    df = pd.concat(frames.values(), axis=1).sort_index()
+    df = pd.concat(frames.values(), axis=1, sort=True).sort_index()
     filed_cols = [c for c in df.columns if c.endswith("__filed")]
     df["available"] = df[filed_cols].max(axis=1)  # all metrics for the period known by this date
     df = df.drop(columns=filed_cols)
